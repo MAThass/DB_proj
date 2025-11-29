@@ -1,5 +1,14 @@
 package ex1;
 
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
+
 public class Display {
     public static void   MainMenu(){
         System.out.println("Jak generować rekordy");
@@ -19,6 +28,12 @@ public class Display {
     public static void   KeyBoardMenu(){
         System.out.println("Wpisz rekord w formacie: masa wysokość");
         System.out.println("Aby zkończyć wpisz: 'q'");
+    }
+
+    public static void printRunsMenu(){
+        System.out.println("Czy wyświetlać plik po każdej fazie sortowania");
+        System.out.println("1. TAK");
+        System.out.println("2. NIE");
     }
 
     public static void   IncorrectInputMessage(){
@@ -42,7 +57,7 @@ public class Display {
         int theoreticalStage1 = 2 * totalBlocksInFile;
         double numbersOfRuns = Math.ceil((double)N / (n * b));
 
-        System.out.println("Parametry:");
+        System.out.println("\n############### Parametry: ###############");
         System.out.println("  N (rekordy): " + N);
         System.out.println("  b (blocking factor): " + b);
         System.out.println("  n (bufory): " + n);
@@ -77,6 +92,66 @@ public class Display {
             System.out.println("ZGODNOŚĆ Z TEORIĄ");
         } else {
             System.out.println("Rozbieżność z teorią");
+        }
+    }
+
+    public static void  printNotSortedFile(String fileName){
+        System.out.println("############### Zawartość pliku: "+ fileName + ": ###############");
+        int counter = 0;
+        File myObj = new File(fileName);
+        try (Scanner myReader = new Scanner(myObj)) {
+            while (myReader.hasNextLine() && counter <= ConstValues.numberOfLinesToPrint) {
+                counter++;
+                String data = myReader.nextLine();
+                System.out.println(data);
+            }
+        } catch (FileNotFoundException e) {
+            e.printStackTrace();
+        }
+        if(counter > ConstValues.numberOfLinesToPrint) {
+            System.out.println("...");
+        }
+    }
+
+    public static void printSortedFile(){
+        int counter = 0;
+        File runsFolder = new File("runs");
+        File[] runsFiles = runsFolder.listFiles();
+        System.out.println("############### Posortowany plik: ###############");
+        try (Scanner myReader = new Scanner(runsFiles[0])) {
+            while (myReader.hasNextLine() && counter <= ConstValues.numberOfLinesToPrint) {
+                counter++;
+                String data = myReader.nextLine();
+                System.out.println(data);
+            }
+        } catch (FileNotFoundException e) {
+            e.printStackTrace();
+        }
+        if(counter > ConstValues.numberOfLinesToPrint) {
+            System.out.println("...");
+        }
+    }
+    public static void printRuns(){
+        File runsFolder = new File("runs");
+        File[] runsFiles = runsFolder.listFiles();
+        System.out.println("### Plik po fazie sortowania: ###");
+        int runsCounter = 0;
+        for(File file : runsFiles){
+            int counter = 0;
+            System.out.println("# run "+runsCounter+"  #");
+            try (Scanner myReader = new Scanner(file)) {
+                while (myReader.hasNextLine() && counter <= ConstValues.numberOfLinesToPrint) {
+                    counter++;
+                    String data = myReader.nextLine();
+                    System.out.println("\t" + data);
+                }
+            } catch (FileNotFoundException e) {
+                e.printStackTrace();
+            }
+            if(counter > ConstValues.numberOfLinesToPrint) {
+                System.out.println("\t...");
+            }
+            runsCounter++;
         }
     }
 }

@@ -7,7 +7,7 @@ private int randomData(){
     Display.RandomMenu();
     Scanner sc = new Scanner(System.in);
     int instruction = sc.nextInt();
-    sc.close();
+
     return instruction;
 }
 
@@ -58,9 +58,26 @@ private void dataFromKeyboard() throws IOException {
         }
     }
     myFile.close();
-    sc.close();
+
 }
 
+private void doPrintRuns() throws IOException {
+
+    Scanner sc = new Scanner(System.in);
+    while (true) {
+        Display.printRunsMenu();
+        String input = sc.nextLine();
+        if(input.equals("1")){
+            ConstValues.printRuns = true;
+            break;
+        }
+        if(input.equals("2")){
+            ConstValues.printRuns = false;
+            break;
+        }
+    }
+
+}
 
 void main() throws IOException {
     Scanner sc = new Scanner(System.in);
@@ -85,6 +102,8 @@ void main() throws IOException {
                 Display.IncorrectInputMessage();
         }
     }
+
+    doPrintRuns();
     sc.close();
 
     MergingWithLargeBuffers.Merge(fileName);

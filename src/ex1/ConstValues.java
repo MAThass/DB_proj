@@ -8,5 +8,7 @@ public class ConstValues {
     public static final int blockSize = blockingFactor*12;
     public static final int minRangeRecord = 1;
     public static final int maxRangeRecord = 99;
-
+    public static final boolean printFile = true;
+    public static boolean printRuns = true;
+    public static final int numberOfLinesToPrint = 500;
 }
