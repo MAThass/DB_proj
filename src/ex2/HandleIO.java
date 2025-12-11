@@ -7,6 +7,7 @@ public class HandleIO {
     private String fileName;
 
     private RandomAccessFile file;
+    private boolean isOpen = false;
 
     public HandleIO() throws IOException {
         fileName = "file.dat";
@@ -16,18 +17,26 @@ public class HandleIO {
     }
 
     public void open() throws IOException {
-
-        file = new RandomAccessFile(fileName, "rw");
+        if (!isOpen) {
+            file = new RandomAccessFile(fileName, "rw");
+            isOpen = true;
+        }
     }
 
     public void close() throws IOException {
-        file.close();
+        if (isOpen) {
+            file.close();
+            isOpen = false;
+        }
     }
 
     public void readPage(int pageAddress, byte[] buffer) throws IOException{
         long offset = (long) pageAddress * ConstValues.PAGE_SIZE;
         file.seek(offset);
-        file.read(buffer);
+        int bytesRead = file.read(buffer);
+        if (bytesRead != ConstValues.PAGE_SIZE) {
+            throw new IOException("Incomplete page read: " + bytesRead + " bytes");
+        }
         Statistic.incrementReadBlocksCounter();
     }
 
@@ -41,5 +50,9 @@ public class HandleIO {
 
     public int allocatePageAddress() throws IOException{
         return (int)(file.length() / ConstValues.PAGE_SIZE);
+//        byte[] emptyPage = new byte[ConstValues.PAGE_SIZE];
+//        int newAddress = (int)(file.length() / ConstValues.PAGE_SIZE);
+//        writePage(newAddress, emptyPage);
+//        return newAddress;
     }
 }
